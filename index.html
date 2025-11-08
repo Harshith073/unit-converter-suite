@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Category Unit Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 Unit Converter Suite</h1>
+            <p class="subtitle">Convert between various units with precision</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="length">Length</button>
+                <button class="tab-btn" data-category="weight">Weight</button>
+                <button class="tab-btn" data-category="temperature">Temperature</button>
+                <button class="tab-btn" data-category="volume">Volume</button>
+                <button class="tab-btn" data-category="speed">Speed</button>
+            </div>
+
+            <!-- Converter Section -->
+            <div class="converter-card">
+                <div class="converter-row">
+                    <div class="input-group">
+                        <label for="fromValue">From</label>
+                        <input type="number" id="fromValue" placeholder="Enter value" step="any">
+                        <select id="fromUnit"></select>
+                    </div>
+
+                    <button class="swap-btn" id="swapBtn" title="Swap units">⇄</button>
+
+                    <div class="input-group">
+                        <label for="toValue">To</label>
+                        <input type="number" id="toValue" placeholder="Result" readonly>
+                        <select id="toUnit"></select>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="addFavoriteBtn">⭐ Add to Favorites</button>
+                    <button class="btn-secondary" id="showFormulasBtn">📖 View Formulas</button>
+                    <button class="btn-primary" id="clearBtn">Clear</button>
+                </div>
+            </div>
+
+            <!-- Favorites Section -->
+            <div class="favorites-section">
+                <h2>⭐ Favorite Conversions</h2>
+                <div id="favoritesList" class="favorites-list">
+                    <p class="empty-state">No favorites yet. Add your frequently used conversions!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formula Reference Modal -->
+    <div id="formulaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📖 Conversion Formulas</h2>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="formulaContent">
+                <!-- Formula content will be dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built with ❤️ for learning UI logic and modular coding</p>
+    </footer>
+
+    <script src="converter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
